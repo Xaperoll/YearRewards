@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/main.css">
+    <title>Document</title>
+</head>
+<body>
+    
+    <main class="content">
+
+        <!-- General -->
+        <!-- <div class="navbar">
+            <h1 class="fg-center" id="info">Вопрос 1</h1>
+        </div> -->
+
+        <!-- Общие вопросы -->
+        <section class="page" data-page="q1">
+
+            <h1 class="fg-center">Главное событие года</h1>
+
+            <form class="form" onsubmit="return false;">
+                <label class="field">
+                    <span class="field-label">Ответ</span>
+                    <input
+                        class="input"
+                        type="text"
+                        name="general_event"
+                        maxlength="200"
+                        autocomplete="off"
+                        placeholder="Без ответа"
+                        spellcheck="false">
+                </label>
+
+                <div class="buttons">
+                    <button type="submit" class="button button-fill" data-go="q2">ДАЛЬШЕ</button>
+                </div>
+            </form>
+
+            <div class="subtitle fg-center">Какой момент в 2026-м запомнился сильнее всего?</div>
+
+        </section>
+
+        <section class="page" data-page="q2" hidden>
+
+            <h1 class="fg-center">Главный прорыв</h1>
+
+            <form class="form" onsubmit="return false;">
+                <label class="field">
+                    <span class="field-label">Ответ</span>
+                    <input
+                        class="input"
+                        type="text"
+                        name="general_breakthrough"
+                        maxlength="200"
+                        autocomplete="off"
+                        placeholder="Без ответа"
+                        spellcheck="false">
+                </label>
+
+                <div class="buttons">
+                    <button type="submit" class="button button-fill" data-go="q3">ДАЛЬШЕ</button>
+                </div>
+            </form>
+
+            <div class="subtitle fg-center">Что или кто удивил больше остальных за этот год?</div>
+
+        </section>
+
+        <section class="page" data-page="q3" hidden>
+
+            <h1 class="fg-center">Мем или фраза года</h1>
+
+            <form class="form" onsubmit="return false;">
+                <label class="field">
+                    <span class="field-label">Ответ</span>
+                    <input
+                        class="input"
+                        type="text"
+                        name="general_meme"
+                        maxlength="200"
+                        autocomplete="off"
+                        placeholder="Без ответа"
+                        spellcheck="false">
+                </label>
+
+                <div class="buttons">
+                    <button type="submit" class="button button-fill" data-go="q4">ДАЛЬШЕ</button>
+                </div>
+            </form>
+
+            <div class="subtitle fg-center">Какая цитата, шутка или локальная история точнее всего описывает 2026-й?</div>
+
+        </section>
+
+        <section class="page" data-page="q4" hidden>
+
+            <h1 class="fg-center">Вайб года</h1>
+
+            <form class="form" onsubmit="return false;">
+                <label class="field">
+                    <span class="field-label">Ответ</span>
+                    <input
+                        class="input"
+                        type="text"
+                        name="general_vibe"
+                        maxlength="150"
+                        autocomplete="off"
+                        placeholder="Без ответа"
+                        spellcheck="false">
+                </label>
+
+                <div class="buttons">
+                    <button type="submit" class="button button-fill" data-go="q5">ДАЛЬШЕ</button>
+                </div>
+            </form>
+
+            <div class="subtitle fg-center">Одним словом или короткой фразой — каким получился этот год?</div>
+
+        </section>
+
+        <section class="page" data-page="q5" hidden>
+
+            <h1 class="fg-center">Момент на повтор</h1>
+
+            <form class="form" onsubmit="return false;">
+                <label class="field">
+                    <span class="field-label">Ответ</span>
+                    <input
+                        class="input"
+                        type="text"
+                        name="general_replay"
+                        maxlength="200"
+                        autocomplete="off"
+                        placeholder="Без ответа"
+                        spellcheck="false">
+                </label>
+
+                <div class="buttons">
+                    <button type="submit" class="button button-fill" data-go="q6">ДАЛЬШЕ</button>
+                </div>
+            </form>
+
+            <div class="subtitle fg-center">К какой встрече, поездке, стриму или событию хочется вернуться?</div>
+
+        </section>
+
+        <section class="page" data-page="q6" hidden>
+
+            <h1 class="fg-center">Неожиданный поворот</h1>
+
+            <form class="form" onsubmit="return false;">
+                <label class="field">
+                    <span class="field-label">Ответ</span>
+                    <input
+                        class="input"
+                        type="text"
+                        name="general_twist"
+                        maxlength="200"
+                        autocomplete="off"
+                        placeholder="Без ответа"
+                        spellcheck="false">
+                </label>
+
+                <div class="buttons">
+                    <button type="submit" class="button button-fill" data-go="p1-character">ДАЛЬШЕ</button>
+                </div>
+            </form>
+
+            <div class="subtitle fg-center">Что пошло вообще не по плану, но в итоге вышло круто?</div>
+
+        </section>
+
+        <!-- Участник 1 -->
+        <section class="page" data-page="p1-character" hidden>
+
+            <h1 class="fg-center">Выбор персонажа</h1>
+
+            <form class="form" onsubmit="return false;">
+                <label class="field">
+                    <span class="field-label">Имя или ник</span>
+                    <input
+                        class="input"
+                        type="text"
+                        name="p1_character"
+                        maxlength="100"
+                        autocomplete="off"
+                        placeholder="Введите имя"
+                        spellcheck="false"
+                        required>
+                </label>
+
+                <div class="buttons">
+                    <button type="submit" class="button button-fill" data-go="p1-title">ДАЛЬШЕ</button>
+                </div>
+            </form>
+
+            <div class="subtitle fg-center">Кого вы отмечаете в этой карточке?</div>
+
+        </section>
+
+        <section class="page" data-page="p1-title" hidden>
+
+            <h1 class="fg-center">Титул 2026 года</h1>
+
+            <form class="form" onsubmit="return false;">
+                <label class="field">
+                    <span class="field-label">Титул</span>
+                    <input
+                        class="input"
+                        type="text"
+                        name="p1_title"
+                        maxlength="150"
+                        autocomplete="off"
+                        placeholder="Введите титул"
+                        spellcheck="false"
+                        required>
+                </label>
+
+                <div class="buttons">
+                    <button type="submit" class="button button-fill" data-go="p1-moment">ДАЛЬШЕ</button>
+                </div>
+            </form>
+
+            <div class="subtitle fg-center">Какое звание этот персонаж заслужил за год?</div>
+
+        </section>
+
+        <section class="page" data-page="p1-moment" hidden>
+
+            <h1 class="fg-center">Главный момент</h1>
+
+            <form class="form" onsubmit="return false;">
+                <label class="field">
+                    <span class="field-label">Ответ</span>
+                    <input
+                        class="input"
+                        type="text"
+                        name="p1_moment"
+                        maxlength="200"
+                        autocomplete="off"
+                        placeholder="Без ответа"
+                        spellcheck="false">
+                </label>
+
+                <div class="buttons">
+                    <button type="submit" class="button button-fill" data-go="p1-quote">ДАЛЬШЕ</button>
+                </div>
+            </form>
+
+            <div class="subtitle fg-center">За какой конкретный поступок, сцену или эпизод выдаётся этот титул?</div>
+
+        </section>
+
+        <section class="page" data-page="p1-quote" hidden>
+
+            <h1 class="fg-center">Коронная фраза</h1>
+
+            <form class="form" onsubmit="return false;">
+                <label class="field">
+                    <span class="field-label">Ответ</span>
+                    <input
+                        class="input"
+                        type="text"
+                        name="p1_quote"
+                        maxlength="200"
+                        autocomplete="off"
+                        placeholder="Без ответа"
+                        spellcheck="false">
+                </label>
+
+                <div class="buttons">
+                    <button type="submit" class="button button-fill" data-go="p1-superpower">ДАЛЬШЕ</button>
+                </div>
+            </form>
+
+            <div class="subtitle fg-center">Какая реплика лучше всего описывает этого персонажа в 2026-м?</div>
+
+        </section>
+
+    </main>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

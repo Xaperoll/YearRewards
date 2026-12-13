@@ -1,0 +1,343 @@
+:root {
+    color-scheme: light dark;
+    --bg: light-dark(#f0f0f0, #0f0f0f);
+    --text: light-dark(#182230, #f4f7fc);
+    --text-muted: light-dark(rgba(15, 15, 15, 0.56), rgba(240, 240, 240, 0.56));
+    --surface: light-dark(rgba(15, 15, 15, 0.05), rgba(240, 240, 240, 0.06));
+    --surface-hover: light-dark(rgba(15, 15, 15, 0.09), rgba(240, 240, 240, 0.11));
+    --border: light-dark(rgba(15, 15, 15, 0.14), rgba(240, 240, 240, 0.14));
+    --field-border: light-dark(rgba(15, 15, 15, 0.24), rgba(240, 240, 240, 0.24));
+    --field-placeholder: light-dark(rgba(15, 15, 15, 0.4), rgba(240, 240, 240, 0.4));
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Roboto', sans-serif;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    -webkit-font-smoothing: antialiased;
+}
+
+.content {
+    width: 100%;
+    max-width: 420px;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding:
+        max(28px, env(safe-area-inset-top))
+        max(24px, env(safe-area-inset-right))
+        max(28px, env(safe-area-inset-bottom))
+        max(24px, env(safe-area-inset-left));
+}
+
+.page {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.page[data-page="lobby"] {
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 20px;
+}
+
+.page:not([hidden]) {
+    animation: page-in 0.22s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+@keyframes page-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page:not([hidden]) {
+        animation: none;
+    }
+}
+
+.logo {
+    display: block;
+    width: calc(100% - 32px);
+    height: auto;
+    margin-bottom: 4px;
+    object-fit: contain;
+}
+
+h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(24px, 6.5vw, 30px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+}
+
+.subtitle {
+    width: 100%;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-muted);
+
+    text-align: justify;
+}
+
+.fg-center {
+    text-align: center;
+}
+
+/* Формы */
+.form {
+    width: 100%;
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.field {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field-label {
+    padding-left: 4px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.input {
+    width: 100%;
+    padding: 15px 18px;
+    border-radius: 18px;
+    border: 1.5px solid var(--field-border);
+    background-color: transparent;
+    color: var(--text);
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.input::placeholder {
+    color: var(--field-placeholder);
+}
+
+.input:hover {
+    background-color: var(--surface);
+}
+
+.input:focus {
+    border-color: var(--text);
+}
+
+.input-code {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+/* Лобби */
+.card {
+    width: 100%;
+    padding: 18px;
+    border-radius: 20px;
+    background-color: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.code-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.code-value {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+}
+
+.code-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.chip-button {
+    padding: 10px 8px;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--surface);
+    color: var(--text);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.chip-button:hover {
+    background-color: var(--surface-hover);
+}
+
+.chip-button:active {
+    transform: scale(0.96);
+}
+
+.players-list {
+    width: 100%;
+    list-style: none;
+    border-radius: 20px;
+    background-color: var(--surface);
+    overflow: hidden;
+}
+
+.player-item {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.player-item + .player-item {
+    border-top: 1px solid var(--border);
+}
+
+.player-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge {
+    padding: 4px 8px;
+    border-radius: 8px;
+    background-color: var(--surface-hover);
+    color: var(--text-muted);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.badge-host {
+    background-color: var(--text);
+    color: var(--bg);
+}
+
+/* Кнопки */
+.buttons {
+    width: 100%;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.button {
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 18px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.button:active {
+    transform: scale(0.98);
+}
+
+.button:focus-visible,
+.chip-button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
+
+.button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.button-fill {
+    background-color: var(--text);
+    color: var(--bg);
+    border: 1.5px solid var(--text);
+}
+
+.button-fill:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.button-outline {
+    background-color: transparent;
+    color: var(--text);
+    border: 1.5px solid var(--field-border);
+}
+
+.button-outline:hover:not(:disabled) {
+    border-color: var(--text);
+    background-color: var(--surface);
+}
+
+.status-text {
+    width: 100%;
+    min-height: 18px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+}
